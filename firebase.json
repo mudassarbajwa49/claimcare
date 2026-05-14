@@ -1,0 +1,24 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "claimcare-ffa4f",
+          "appId": "1:362844072814:android:9b433ac64d333ca1afaf7f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "claimcare-ffa4f",
+          "configurations": {
+            "android": "1:362844072814:android:9b433ac64d333ca1afaf7f"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

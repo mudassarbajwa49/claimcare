@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "362844072814",
+    "project_id": "claimcare-ffa4f",
+    "storage_bucket": "claimcare-ffa4f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362844072814:android:9b433ac64d333ca1afaf7f",
+        "android_client_info": {
+          "package_name": "com.claimcare.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkAFpwOcoLUoaaETnGxXw1CiIxqGceaDE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
