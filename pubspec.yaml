@@ -34,6 +34,10 @@ dependencies:
   shared_preferences: ^2.3.3
   flutter_svg: ^2.0.10+1
 
+  # AI Integration
+  google_generative_ai: ^0.4.6
+  http: ^1.2.2
+
   # UI
   cached_network_image: ^3.4.1
 

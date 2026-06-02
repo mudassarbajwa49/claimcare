@@ -8,6 +8,7 @@ import '../../core/widgets/claim_status_chip.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/utils/base64_image_helper.dart';
 import '../../core/utils/date_formatter.dart';
+import '../../core/widgets/claim_timeline_widget.dart';
 import '../../app/routes.dart';
 
 class HospitalClaimDetailScreen extends StatelessWidget {
@@ -24,6 +25,13 @@ class HospitalClaimDetailScreen extends StatelessWidget {
         title: const Text('Claim Details'),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.chat_bubble_outline),
+            tooltip: 'Messages',
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.claimMessages, arguments: claim),
+          ),
+        ],
       ),
       bottomNavigationBar: needsVerification
           ? SafeArea(
@@ -90,6 +98,8 @@ class HospitalClaimDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 20),
+            ClaimTimelineWidget(claim: claim),
             const SizedBox(height: 20),
             const Text('Patient Documents', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),

@@ -55,6 +55,8 @@ import '../screens/insurance/insurance_profile_screen.dart';
 // Shared
 import '../screens/shared/access_denied_screen.dart';
 import '../screens/shared/settings_screen.dart';
+import '../screens/shared/ai_chat_screen.dart';
+import '../screens/shared/claim_messages_screen.dart';
 
 class AppRoutes {
   // Auth
@@ -110,6 +112,8 @@ class AppRoutes {
   // Shared
   static const String accessDenied = '/access-denied';
   static const String settings = '/settings';
+  static const String aiChat = '/chat';
+  static const String claimMessages = '/claim/messages';
 
   static Map<String, WidgetBuilder> get routes => {
     splash: (_) => const SplashScreen(),
@@ -162,6 +166,8 @@ class AppRoutes {
     // Shared
     accessDenied: (_) => const AccessDeniedScreen(),
     settings: (_) => const SettingsScreen(),
+    aiChat: (_) => const AIChatScreen(),
+    // claimMessages requires a ClaimModel argument — handled in onGenerateRoute
   };
 
   /// Handles routes that require arguments (e.g. ClaimModel) which cannot
@@ -197,6 +203,14 @@ class AppRoutes {
         if (args is ClaimModel) {
           return MaterialPageRoute(
             builder: (_) => PaymentProcessingScreen(claim: args),
+            settings: settings,
+          );
+        }
+        break;
+      case claimMessages:
+        if (args is ClaimModel) {
+          return MaterialPageRoute(
+            builder: (_) => const ClaimMessagesScreen(),
             settings: settings,
           );
         }

@@ -5,6 +5,7 @@ import '../../providers/auth_provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/snackbar_helper.dart';
 import '../../app/routes.dart';
+import '../../services/gemini_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -18,6 +19,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _selectedLanguage = 'English';
 
   final List<String> _languages = ['English', 'Urdu', 'Arabic', 'French'];
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
 
   // ─── Edit Profile ────────────────────────────────────────────────────────────
   void _showEditProfileSheet(BuildContext context) {
@@ -362,6 +373,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: 'Send a reset link to your email',
                 onTap: () => _handlePasswordReset(context, auth)),
           ]),
+          const SizedBox(height: 24),
+
           const SizedBox(height: 24),
 
           // ── App Preferences ─────────────────────────────────────────────

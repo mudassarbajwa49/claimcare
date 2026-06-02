@@ -55,5 +55,9 @@ service cloud.firestore {
       allow read, update: if isAuthenticated() && request.auth.uid == resource.data.userId;
       allow create: if isAuthenticated();
     }
+
+    match /claimMessages/{messageId} {
+      allow read, create: if isAuthenticated();
+    }
   }
 }

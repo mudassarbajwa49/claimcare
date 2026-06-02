@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../models/claim_model.dart';
 import '../models/document_model.dart';
+import '../models/fraud_risk_model.dart';
 import '../services/claim_service.dart';
 import '../services/document_service.dart';
 import '../services/notification_service.dart';
 import '../services/activity_log_service.dart';
+import '../services/fraud_detection_service.dart';
 import '../core/constants/app_status.dart';
 
 class ClaimProvider extends ChangeNotifier {
@@ -14,20 +16,25 @@ class ClaimProvider extends ChangeNotifier {
   final DocumentService _documentService = DocumentService();
   final NotificationService _notificationService = NotificationService();
   final ActivityLogService _activityLogService = ActivityLogService();
+  final FraudDetectionService _fraudService = FraudDetectionService();
 
   final List<ClaimModel> _claims = [];
   ClaimModel? _selectedClaim;
   List<DocumentModel> _selectedClaimDocs = [];
   bool _isLoading = false;
+  bool _isFraudChecking = false;
   String? _error;
   Map<String, int> _stats = {};
+  FraudRiskModel? _lastFraudResult;
 
   List<ClaimModel> get claims => _claims;
   ClaimModel? get selectedClaim => _selectedClaim;
   List<DocumentModel> get selectedClaimDocs => _selectedClaimDocs;
   bool get isLoading => _isLoading;
+  bool get isFraudChecking => _isFraudChecking;
   String? get error => _error;
   Map<String, int> get stats => _stats;
+  FraudRiskModel? get lastFraudResult => _lastFraudResult;
 
   void _setLoading(bool v) {
     _isLoading = v;
@@ -318,5 +325,21 @@ class ClaimProvider extends ChangeNotifier {
       relatedClaimId: docId,
     );
     _setLoading(false);
+  }
+
+  // ─── Fraud Detection ────────────────────────────────────────────────────────
+
+  /// Runs a full hybrid fraud check on the given claim.
+  /// Updates [_lastFraudResult] and [_isFraudChecking] state.
+  Future<FraudRiskModel> runFraudCheck(ClaimModel claim) async {
+    _isFraudChecking = true;
+    _lastFraudResult = null;
+    notifyListeners();
+
+    final result = await _fraudService.runFraudCheck(claim);
+    _lastFraudResult = result;
+    _isFraudChecking = false;
+    notifyListeners();
+    return result;
   }
 }

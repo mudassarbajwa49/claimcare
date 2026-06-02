@@ -28,6 +28,14 @@ class _HospitalDashboardScreenState extends State<HospitalDashboardScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.pushNamed(context, AppRoutes.aiChat),
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.auto_awesome, size: 20),
+        label: const Text('AI Help', style: TextStyle(fontWeight: FontWeight.bold)),
+        elevation: 4,
+      ),
       appBar: AppBar(
         title: const Text('Hospital Dashboard'),
         backgroundColor: AppColors.primary,
