@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "claimMessages",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "claimDocId", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

@@ -102,6 +102,16 @@ class _ClaimMessagesScreenState extends State<ClaimMessagesScreen> {
             child: StreamBuilder<List<ClaimMessageModel>>(
               stream: _messageService.getMessagesStream(_claim.id),
               builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  print('StreamBuilder error: ${snapshot.error}');
+                  return Center(
+                    child: Text(
+                      'Error loading messages. See console.',
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  );
+                }
+
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 }
